@@ -1,0 +1,97 @@
+.score-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  font-family: sans-serif;
+  padding: 20px;
+  margin-top: 15px;
+  border-radius: 8px;
+  color: var(--black);
+
+  h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.5rem;
+    color: var(--black);
+  }
+}
+
+.stats-overview {
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+  
+  p {
+    margin: 6px 0;
+  }
+}
+
+.problems-section {
+  width: 100%;
+  max-width: 400px;
+  background: var(--background-color);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--outline);
+  text-align: left;
+  box-sizing: border-box;
+
+  h4 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--gray);
+  }
+}
+
+.rhythm-warning {
+  border-color: var(--warning);
+  background-color: color-mix(in srgb, var(--warning) 10%, var(--background-color));
+
+  .rhythm-title {
+    color: var(--warning);
+  }
+}
+
+.chords-title {
+  color: var(--danger);
+}
+
+.problems-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.problem-item {
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.mistake-hint {
+  font-size: 0.9em;
+  color: var(--warning);
+  display: inline-block;
+  margin-top: 2px;
+}
+
+.success-section {
+  border-color: var(--success);
+  background-color: color-mix(in srgb, var(--success) 8%, var(--background-color));
+  text-align: center;
+}
+
+.success-title {
+  color: var(--success);
+  margin: 0 !important;
+}

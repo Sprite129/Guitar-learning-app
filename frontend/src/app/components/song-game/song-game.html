@@ -1,0 +1,63 @@
+<div class="demo">
+
+  @if (!running() && !finished()) {
+  <div class="splash">
+    <h2>Guitar Trainer</h2>
+    @if (isDev()) { 
+      <span class="dev-badge">[DEV MODE ACTIVE: Space = Hit, X = Wrong Chord]</span> 
+    }
+
+    <div class="config">
+      <p>Selected song: {{currentSong()?.title}}</p>
+    </div>
+
+    <button (click)="start()" class="action-btn">Start</button>
+  </div>
+  }
+
+  @if (running() || finished()) {
+  <div class="layout">
+    <div class="track-header">
+      <h3>Playing: {{ currentSong()?.title }}</h3>
+    </div>
+
+    <div class="track">
+      @for (ev of displayedHits(); track trackByTime($index, ev)) {
+      <div class="note" 
+           [class.note--hit]="ev.result === 'hit'" 
+           [class.note--miss]="ev.result === 'miss'"
+           [class.note--wrong]="ev.result === 'wrong'" 
+           [style.top.px]="noteY(ev)">
+        {{ ev.chord }}
+        <span class="arrow">{{ ev.direction === 'down' ? '▼' : '▲' }}</span>
+        @if (ev.result === 'wrong') { 
+          <span class="wrong-details">({{ev.detectedChord}})</span> 
+        }
+      </div>
+      }
+
+      <div class="hit-zone" [style.height.px]="hitZoneHeight" [style.bottom.px]="50 - hitZoneHeight / 2"></div>
+      <div class="hit-line"></div>
+    </div>
+
+    <div class="controls">
+      <div class="score">
+        <span class="score-hit">Hits: {{ score().hits }}</span>
+        <span class="score-miss">Rhythm Miss: {{ score().misses }}</span>
+        <span class="score-wrong">Wrong Chord: {{ score().wrongs }}</span>
+      </div>
+      <div class="detected">
+        Detected: <strong>{{ meydaService.currentChord() ?? '—' }}</strong>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (finished()) {
+  <div class="results">
+    <app-total-score [songId]="currentSong()?.id" [events]="events()" [errorThreshold]="30" />
+    <button (click)="reset()" class="action-btn retry-btn">↺ Try again / Change Song</button>
+  </div>
+  }
+
+</div>

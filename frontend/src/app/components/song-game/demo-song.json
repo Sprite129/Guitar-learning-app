@@ -1,0 +1,52 @@
+{
+  "id": 1,
+  "title": "Demo Song",
+  "tags": ["Country", "Open chords", "Easy"],
+  "bpm": 90,
+  "templateSets": {
+    "baseline": [
+      { "name": "Am", "weights": [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0]},
+      { "name": "Em", "weights": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1]},
+      { "name": "C",  "weights": [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0 ]}
+    ],
+    "guitar_voiced": [
+      { "name": "Am", "weights": [0.7, 0, 0, 0, 0.8, 0, 0, -0.5, 0, 1.0, 0, 0]},
+      { "name": "Em", "weights": [-0.3, 0, 0, 0, 1.0, 0, 0, 0.5, 0, -0.3, 0, 0.7]},
+      { "name": "C",  "weights": [1.0, 0, 0, 0, 0.7, 0, 0, 0.8, 0, -0.5, 0, 0]}
+    ]
+  },
+  "events": [
+    { "time": 2000,  "chord": "Am", "direction": "down" },
+    { "time": 3333,  "chord": "Am", "direction": "down" },
+    { "time": 4666,  "chord": "Em", "direction": "down" },
+    { "time": 6000,  "chord": "Em", "direction": "up"   },
+    { "time": 7333,  "chord": "C",  "direction": "down" },
+    { "time": 8666,  "chord": "C",  "direction": "down" },
+    { "time": 10000, "chord": "Am", "direction": "up"   },
+    { "time": 11333, "chord": "Em", "direction": "down" },
+    { "time": 12666, "chord": "C",  "direction": "down" },
+    { "time": 14000, "chord": "Am", "direction": "up"   },
+
+    { "time": 15333, "chord": "Am", "direction": "down" },
+    { "time": 16666, "chord": "Am", "direction": "down" },
+    { "time": 18000, "chord": "Em", "direction": "down" },
+    { "time": 19333, "chord": "Em", "direction": "up"   },
+    { "time": 20666, "chord": "C",  "direction": "down" },
+    { "time": 22000, "chord": "C",  "direction": "down" },
+    { "time": 23333, "chord": "Am", "direction": "up"   },
+    { "time": 24666, "chord": "Em", "direction": "down" },
+    { "time": 26000, "chord": "C",  "direction": "down" },
+    { "time": 27333, "chord": "Am", "direction": "up"   },
+
+    { "time": 28666, "chord": "Am", "direction": "down" },
+    { "time": 30000, "chord": "Am", "direction": "down" },
+    { "time": 31333, "chord": "Em", "direction": "down" },
+    { "time": 32666, "chord": "Em", "direction": "up"   },
+    { "time": 34000, "chord": "C",  "direction": "down" },
+    { "time": 35333, "chord": "C",  "direction": "down" },
+    { "time": 36666, "chord": "Am", "direction": "up"   },
+    { "time": 38000, "chord": "Em", "direction": "down" },
+    { "time": 39333, "chord": "C",  "direction": "down" },
+    { "time": 40666, "chord": "Am", "direction": "up"   }
+  ]
+}

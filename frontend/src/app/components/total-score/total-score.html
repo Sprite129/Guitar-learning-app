@@ -1,0 +1,45 @@
+<div class="score-container">
+    <h2>Session Analytics</h2>
+
+    @if (stats(); as s) {
+    <div class="stats-overview">
+        <p><strong>Overall Accuracy:</strong> {{ s.overallAccuracy }}%</p>
+        <p><strong>Rhythm Accuracy:</strong> {{ s.rhythmAccuracy }}%</p>
+    </div>
+
+    @if (s.primaryIssue === 'rhythm') {
+    <div class="problems-section rhythm-warning">
+        <h4 class="rhythm-title">Rhythm needs attention!</h4>
+        <p>
+            Most of your errors ({{ s.totalMisses }} out of {{ s.totalMisses + s.totalWrongs }}) happened because you
+            missed the timing, not because of the wrong chords.
+        </p>
+    </div>
+    }
+
+    @if (s.problematicChords.length > 0) {
+    <div class="problems-section">
+        <h4 class="chords-title">Problematic Chords</h4>
+        <ul class="problems-list">
+            @for (prob of s.problematicChords; track prob.chord) {
+            <li class="problem-item">
+                <strong>{{ prob.chord }}</strong> — Error rate: {{ prob.errorRate }}%
+                ({{ prob.errors }} errors out of {{ prob.expected }})
+
+                @if (prob.mostFrequentMistake) {
+                <br>
+                <span class="mistake-hint">
+                    * Often misidentified as: <strong>{{ prob.mostFrequentMistake }}</strong>
+                </span>
+                }
+            </li>
+            }
+        </ul>
+    </div>
+    } @else if (s.primaryIssue !== 'rhythm') {
+    <div class="problems-section success-section">
+        <h4 class="success-title">Great job! Chords are sounding solid.</h4>
+    </div>
+    }
+    }
+</div>

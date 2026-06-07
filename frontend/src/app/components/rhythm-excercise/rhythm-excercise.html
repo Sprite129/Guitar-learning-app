@@ -1,0 +1,71 @@
+<div class="demo">
+
+  @if (!running() && !finished()) {
+  <div class="splash">
+    <h2>Rhythm Trainer</h2>
+    @if (isDev()) { <span class="dev-badge">[DEV MODE: Space = Hit]</span> }
+
+    <div class="config">
+      <label class="config-label">
+        BPM:
+        <input type="number" class="config-input" [value]="bpm()" (change)="bpm.set(+$any($event.target).value)" min="40" max="300">
+      </label>
+
+      <label class="config-label checkbox-label">
+        <input type="checkbox" [checked]="doubleTime()" (change)="doubleTime.set($any($event.target).checked)">
+        Double Time
+      </label>
+
+      <div class="config-row">
+         <label class="config-label">
+           Total Beats:
+           <select class="config-select" [value]="totalBeats()" (change)="totalBeats.set(+$any($event.target).value)">
+             <option value="16">16 (Short)</option>
+             <option value="32">32 (Medium)</option>
+             <option value="64">64 (Long)</option>
+           </select>
+         </label>
+      </div>
+    </div>
+
+    <button (click)="start()" class="action-btn">Start Training</button>
+  </div>
+  }
+
+  @if (running() || finished()) {
+  <div class="layout">
+    <div class="track-header">
+      <h3>BPM: {{ bpm() }} {{ doubleTime() ? '(Double Time)' : '' }}</h3>
+    </div>
+
+    <div class="track">
+      @for (ev of displayedHits(); track trackByTime($index, ev)) {
+      <div class="note" [class.note--hit]="ev.result === 'hit'" [class.note--miss]="ev.result === 'miss'"
+        [style.top.px]="noteY(ev)">
+        <span class="note-icon">Hit!</span>
+      </div>
+      }
+
+      <div class="hit-zone" [style.height.px]="hitZoneHeight" [style.bottom.px]="50 - hitZoneHeight / 2"></div>
+      <div class="hit-line"></div>
+    </div>
+
+    <div class="controls">
+      <div class="score">
+        <span class="score-hit">✓ Hits: {{ score().hits }}</span>
+        <span class="score-miss">✗ Misses: {{ score().misses }}</span>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (finished()) {
+  <div class="results">
+    <p class="results-title">Training is over!</p>
+    <p class="results-accuracy">Accuracy: <strong>{{ accuracy() | number:'1.0-1' }}%</strong></p>
+    
+    <button (click)="reset()" class="action-btn">↺ Try again / Options</button>
+  </div>
+  }
+
+</div>

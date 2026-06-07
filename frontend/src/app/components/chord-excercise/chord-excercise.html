@@ -1,0 +1,70 @@
+<div class="excercise-container">
+    <div class="chord-title">
+        <p class="chord-title-text">Training:</p>
+        <p class="chord-name" (click)="onInstaWinClick()">{{chordInfo()?.chordName}} chord</p>
+    </div>
+
+    <div class="controls-container">
+        @if (trainingStatus() === 'idle') {
+        <button class="action-btn" [disabled]="!readyToStart()" (click)="startListening()">
+            Start training
+        </button>
+        }
+
+        @if (trainingStatus() === 'listening') {
+        <p class="status-msg info-text">
+            Будь ласка, зіграйте акорд
+            <span class="audio-indicator" [class.active]="isAudioActive()"></span>
+        </p>
+        }
+
+        @if (trainingStatus() === 'failed') {
+        <div class="failed-block">
+            <p class="status-msg error-text shake-animation">Incorrect! Try again in a second...</p>
+        </div>
+        }
+
+        @if (trainingStatus() === 'success') {
+        <div class="success-block">
+            <p class="status-msg success-text">Correct. Good job!</p>
+            <button class="action-btn retry-btn" (click)="startListening()">
+                Наступна спроба
+            </button>
+        </div>
+        }
+    </div>
+
+    <div class="chord-diagram">
+        @for (row of chordDiagramFull; track $index; let i = $index) {
+        <div class="string-row">
+            @for (cell of row; track $index; let j = $index) {
+            <div class="cell" [class.col-0]="j === 0" [class.col-fret]="j > 0" [class.row-0]="i === 0"
+                [class.row-not-0]="i > 0">
+
+                @if (j === 0) {
+                    @if (cell === -1) {
+                    <span class="nut-marker">X</span>
+                    } @else if (cell === 1) {
+                    <span class="nut-marker">○</span>
+                    }
+                }
+                @else {
+                    @if (cell === 1) {
+                    <div class="finger-dot">
+                        {{ displayLowestFret + (j - 1) }}
+                    </div>
+                    }
+                }
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    @if(cheatEnabled)
+    {
+        <div class="dev-panel">
+            Cheat engaged
+        </div>
+    }
+</div>

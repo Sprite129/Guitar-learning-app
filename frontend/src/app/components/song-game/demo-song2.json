@@ -1,0 +1,62 @@
+{
+  "id": 2,
+  "title": "Open to Power Chords",
+  "tags": ["Rock", "Alternative", "Easy", "Open chords", "Power chords"],
+  "bpm": 132,
+  "templateSets": {
+    "baseline": [
+      { "name": "Em",  "weights": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1] },
+      { "name": "G",   "weights": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1] },
+      { "name": "C#5", "weights": [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0] },
+      { "name": "G#5", "weights": [0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0] },
+      { "name": "F#5", "weights": [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0] }
+    ],
+    "guitar_voiced": [
+      { "name": "Em",  "weights": [-0.3, 0, 0, 0, 1.0, 0, 0, 0.5, 0, -0.3, 0, 0.7] },
+      { "name": "G",   "weights": [0, 0, 0.5, 0, -0.2, 0, 0, 1.0, 0, -0.2, 0, 0.7] },
+      { "name": "C#5", "weights": [0, 1.0, 0, 0, -0.3, -0.3, 0, 0, 1.0, 0, 0, 0] },
+      { "name": "G#5", "weights": [-0.3, 0, 0, 1.0, 0, 0, 0, 0, 1.0, 0, 0, -0.3] },
+      { "name": "F#5", "weights": [0, 1.0, 0, 0, 0, 0, 1.0, 0, 0, -0.3, -0.3, 0] }
+    ]
+  },
+  "events": [
+    { "time": 2000,  "chord": "Em",  "direction": "down" },
+    { "time": 2455,  "chord": "G",   "direction": "down" },
+    { "time": 2909,  "chord": "Em",  "direction": "down" },
+    { "time": 3364,  "chord": "G",   "direction": "up"   },
+    { "time": 3818,  "chord": "Em",  "direction": "down" },
+    { "time": 4273,  "chord": "G",   "direction": "down" },
+    { "time": 4727,  "chord": "Em",  "direction": "down" },
+    { "time": 5182,  "chord": "G",   "direction": "down" },
+    { "time": 5636,  "chord": "C#5", "direction": "down" },
+    { "time": 6091,  "chord": "C#5", "direction": "down" },
+    { "time": 6545,  "chord": "G#5", "direction": "down" },
+    { "time": 7000,  "chord": "F#5", "direction": "up"   },
+
+    { "time": 7455,  "chord": "Em",  "direction": "down" },
+    { "time": 7909,  "chord": "G",   "direction": "down" },
+    { "time": 8364,  "chord": "Em",  "direction": "down" },
+    { "time": 8818,  "chord": "G",   "direction": "up"   },
+    { "time": 9273,  "chord": "Em",  "direction": "down" },
+    { "time": 9727,  "chord": "G",   "direction": "down" },
+    { "time": 10182, "chord": "Em",  "direction": "down" },
+    { "time": 10636, "chord": "G",   "direction": "down" },
+    { "time": 11091, "chord": "C#5", "direction": "down" },
+    { "time": 11545, "chord": "C#5", "direction": "down" },
+    { "time": 12000, "chord": "G#5", "direction": "down" },
+    { "time": 12455, "chord": "F#5", "direction": "up"   },
+
+    { "time": 12909, "chord": "Em",  "direction": "down" },
+    { "time": 13364, "chord": "G",   "direction": "down" },
+    { "time": 13818, "chord": "Em",  "direction": "down" },
+    { "time": 14273, "chord": "G",   "direction": "up"   },
+    { "time": 14727, "chord": "Em",  "direction": "down" },
+    { "time": 15182, "chord": "G",   "direction": "down" },
+    { "time": 15636, "chord": "Em",  "direction": "down" },
+    { "time": 16091, "chord": "G",   "direction": "down" },
+    { "time": 16545, "chord": "C#5", "direction": "down" },
+    { "time": 17000, "chord": "C#5", "direction": "down" },
+    { "time": 17455, "chord": "G#5", "direction": "down" },
+    { "time": 17909, "chord": "F#5", "direction": "up"   }
+  ]
+}

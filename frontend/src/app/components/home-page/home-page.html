@@ -1,0 +1,160 @@
+<div class="page">
+
+  <section class="section">
+    <h2 class="section-title">Smart Coach</h2>
+
+    @if (recLoading()) {
+      <div class="placeholder-card">
+        <div class="spinner"></div>
+        <p>Analysing your sessions…</p>
+      </div>
+    }
+
+    @if (!recLoading() && recError()) {
+      <div class="placeholder-card error">{{ recError() }}</div>
+    }
+
+    @if (!recLoading() && !recError() && recData()?.message) {
+      <div class="placeholder-card muted">
+        <p>{{ recData()!.message }}</p>
+        <p class="hint">Play a few songs first to get personalised tips.</p>
+      </div>
+    }
+
+    @if (!recLoading() && !recError() && recData()?.recommendation) {
+      <div class="rec-reasoning">
+        {{ recData()!.recommendation!.reasoning }}
+      </div>
+
+      <div class="rec-grid">
+
+        @for (chord of recData()!.recommendation!.recommendedChords; track chord) {
+          <a [routerLink]="['/excercise', chord]" class="rec-card chord-card">
+            <span class="rec-card-type">Chord exercise</span>
+            <span class="rec-card-name">{{ chord }}</span>
+            <span class="rec-card-cta">Practice →</span>
+          </a>
+        }
+
+        @if (recData()!.recommendation!.recommendRhythm) {
+          <a [routerLink]="['/rhythm', rhythmBpm]" class="rec-card rhythm-card">
+            <span class="rec-card-type">Rhythm exercise</span>
+            <span class="rec-card-name">Metronome</span>
+            @if (recData()!.recommendation!.recommendBpmRange) {
+              <span class="rec-card-bpm">
+                {{ recData()!.recommendation!.recommendBpmRange!.min }}–{{ recData()!.recommendation!.recommendBpmRange!.max }} BPM
+              </span>
+            }
+            <span class="rec-card-cta">Start →</span>
+          </a>
+        }
+
+        @for (song of recData()!.matchingSongs; track song.id) {
+          <a [routerLink]="['/game', song.id]" class="rec-card song-card">
+            <span class="rec-card-type">Recommended song</span>
+            <span class="rec-card-name">{{ song.title }}</span>
+            <div class="rec-card-tags">
+              @for (tag of song.tags.slice(0, 3); track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+            <span class="rec-card-bpm">{{ song.bpm }} BPM</span>
+            <span class="rec-card-cta">Play →</span>
+          </a>
+        }
+
+      </div>
+    }
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section">
+    <h2 class="section-title">Exercises</h2>
+
+    <div class="exercise-row">
+
+      <div class="exercise-block">
+        <label class="ex-label">Chord exercise</label>
+        <div class="ex-controls">
+          <select class="ex-select" [(ngModel)]="selectedChord">
+            <option value="" disabled>Select chord…</option>
+            @for (chord of availableChords(); track chord) {
+              <option [value]="chord">{{ chord }}</option>
+            }
+          </select>
+          <a
+            [routerLink]="selectedChord() ? ['/excercise', selectedChord()] : null"
+            class="ex-btn"
+            [class.disabled]="!selectedChord()"
+          >Go</a>
+        </div>
+      </div>
+
+      <div class="exercise-block">
+        <label class="ex-label">Rhythm exercise</label>
+        <div class="ex-controls">
+          <input
+            class="ex-input"
+            type="number"
+            [(ngModel)]="selectedBpm"
+            min="40"
+            max="240"
+            placeholder="BPM"
+          />
+          <a [routerLink]="['/rhythm', selectedBpm()]" class="ex-btn">Go</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <section class="section">
+    <h2 class="section-title">All Songs</h2>
+
+    @if (songsLoading()) {
+      <div class="placeholder-card">
+        <div class="spinner"></div>
+        <p>Loading songs…</p>
+      </div>
+    }
+
+    @if (!songsLoading()) {
+      <div class="song-list">
+        @for (song of pagedSongs(); track song.id) {
+          <a [routerLink]="['/game', song.id]" class="song-row">
+            <div class="song-info">
+              <span class="song-title">{{ song.title }}</span>
+              <div class="song-tags">
+                @for (tag of song.tags.slice(0, 3); track tag) {
+                  <span class="tag">{{ tag }}</span>
+                }
+              </div>
+            </div>
+            <div class="song-meta">
+              <span class="song-bpm">{{ song.bpm }} BPM</span>
+              <span class="arrow">→</span>
+            </div>
+          </a>
+        }
+      </div>
+
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button class="page-btn" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() === 1">‹</button>
+          @for (p of pages(); track p) {
+            <button
+              class="page-btn"
+              [class.active]="p === currentPage()"
+              (click)="goToPage(p)"
+            >{{ p }}</button>
+          }
+          <button class="page-btn" (click)="goToPage(currentPage() + 1)" [disabled]="currentPage() === totalPages()">›</button>
+        </div>
+      }
+    }
+  </section>
+
+</div>

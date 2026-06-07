@@ -1,0 +1,33 @@
+# Please refer https://aka.ms/HTTPSinContainer on how to setup an https developer certificate for your ASP.NET Core service.
+
+services:
+  projectapi:
+    image: projectapi
+    build:
+      context: ..
+      dockerfile: backend/ProjectAPI/Dockerfile
+    ports:
+      - "5059:5059"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=postgres.database;Port=5432;Database=GuitarLearningDb;Username=postgres;Password=postgres
+    depends_on:
+      postgres.database:
+        condition: service_healthy
+    restart: always
+  postgres.database:
+    image: postgres:17-alpine
+    container_name: guitarDB
+    environment:
+      - POSTGRES_DB=GuitarLearningDb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5423:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d GuitarLearningDb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
