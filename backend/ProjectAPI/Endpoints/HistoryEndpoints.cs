@@ -36,6 +36,13 @@ public static class HistoryEndpoints
             return Results.Created($"/api/history/{history.Id}", history);
         });
 
+        group.MapDelete("/", async (ApplicationDbContext db) =>
+        {
+            await db.PlayHistories.ExecuteDeleteAsync();
+            
+            return Results.NoContent();
+        });
+
         group.MapDelete("/{id:int}", async (int id, ApplicationDbContext db) =>
         {
             var record = await db.PlayHistories.FindAsync(id);

@@ -45,13 +45,8 @@
   color: var(--gray);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 8px;
-
-  &.checkbox-label {
-    margin-left: 15px;
-    cursor: pointer;
-  }
+  cursor: pointer;
 }
 
 .config-row {
